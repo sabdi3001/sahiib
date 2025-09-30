@@ -1,0 +1,8 @@
+tunnel: arp-slack
+credentials-file: /root/.cloudflared/arp-slack.json
+ingress:
+  - hostname: arp-slack.example.com
+    service: http://localhost:8081
+    originRequest:
+      httpHostHeader: arp-slack.example.com
+  - service: http_status:404

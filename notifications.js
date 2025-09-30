@@ -1,0 +1,2 @@
+import axios from 'axios'; import { getConfig, getQuietNow } from './configStore.js';
+export async function notifySlackLevel(level, text, blocks=null){ const cfg=await getConfig(['slack_webhook']); const quiet=await getQuietNow(); const critical=(level==='critical'||level==='severe'); if(quiet && !critical) return false; const hook=cfg.slack_webhook; if(!hook) return false; const prefix=level==='critical'?'🚨 [CRITICAL] ':level==='severe'?'⚠️ [SEVERE] ':''; await axios.post(hook,{text:prefix+text,blocks:blocks||undefined}); return true; }

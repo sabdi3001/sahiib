@@ -1,0 +1,40 @@
+display_information:
+  name: ARP Orchestrator
+  description: Approvals, alerts, and admin controls for ARP Phase‑1
+  background_color: "#0e7a66"
+features:
+  bot_user:
+    display_name: ARP Bot
+    always_online: true
+  slash_commands:
+    - command: /arp
+      url: https://arp-slack.example.com/slack/commands
+      description: ARP controls (status, queue, approve/deny/retry)
+      usage_hint: "status | queue | approve <id> | deny <id> | retry <id>"
+      should_escape: false
+  interactivity:
+    is_enabled: true
+    request_url: https://arp-slack.example.com/slack/interactive
+    message_menu_options_url: https://arp-slack.example.com/slack/interactive
+oauth_config:
+  redirect_urls:
+    - https://arp-slack.example.com/slack/oauth/callback
+  scopes:
+    bot:
+      - commands
+      - chat:write
+      - chat:write.customize
+      - chat:write.public
+      - users:read
+      - channels:read
+      - groups:read
+      - im:history
+      - im:read
+settings:
+  event_subscriptions:
+    request_url: https://arp-slack.example.com/slack/events
+    bot_events:
+      - app_home_opened
+  org_deploy_enabled: false
+  socket_mode_enabled: false
+  token_rotation_enabled: false
