@@ -1,0 +1,10 @@
+import express from 'express'; import cors from 'cors'; import bodyParser from 'body-parser'; import cookieParser from 'cookie-parser';
+import { ensureSchema, ensureKPISchema } from './db.js'; import adminRoutes from './routes/admin.js';
+import personnelRoutes from './routes/personnel.js'; import slackRoutes from './routes/slack.js'; import authRoutes from './auth/routes.js'; import { attachUser } from './auth/auth.js'; import { startSchedulers, startSchedulersV66 } from './ops/scheduler.js';
+const app=express(); app.use(cors()); app.use(bodyParser.json()); app.use(cookieParser()); app.use(attachUser);
+const rawSlack = bodyParser.raw({ type: '*/*' });
+app.use('/slack', rawSlack, slackRoutes);
+app.use('/admin', adminRoutes);
+app.use('/admin', personnelRoutes); app.use('/', authRoutes);
+app.get('/health', (_req,res)=>res.json({ok:true}));
+const port=process.env.PORT||8081; Promise.all([ensureSchema(), ensureKPISchema()]).then(()=>{ startSchedulers(); startSchedulersV66(); app.listen(port,()=>console.log(`Backend on :${port}`)); });
